@@ -77,9 +77,9 @@ function SingleProduct() {
                     <h2 className="product-title">{singleProduct.name}</h2>
                     <p className="product-category">{singleProduct.category}</p>
                     {/* <h4 className="product-price">₹{singleProduct.price}</h4> */}
-                    <h4 className="product-price">
-  {currency} {convert(singleProduct.price).toFixed(2)}
+                    <h4 className="product-price">{currency} {convert(singleProduct.price).toFixed(2)}
 </h4>
+
                     <p className="product-desc">{singleProduct.description}</p>
                    <button
   className={`add-to-cart-btn ${added ? "added" : ""}`}
