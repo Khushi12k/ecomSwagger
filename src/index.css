@@ -10,7 +10,7 @@ a {
   color: inherit;
 }
 
-/* Header base styling */
+/* ---------------- HEADER ---------------- */
 header {
   display: flex;
   justify-content: space-between;
@@ -22,7 +22,6 @@ header {
   font-family: "Poppins", sans-serif;
 }
 
-/* Logo / Brand name */
 header h1 {
   font-size: 1.8rem;
   font-weight: 600;
@@ -37,7 +36,6 @@ header h1 a:hover {
   color: yellow;
 }
 
-/* Navigation links */
 header ul {
   display: flex;
   align-items: center;
@@ -58,12 +56,11 @@ header ul li a:hover {
   color: yellow;
 }
 
-/* Active link highlight */
 header ul li .active {
   border-bottom: 2px solid yellow;
 }
 
-/* Cart icon and count */
+/* Cart icon & count */
 .cart-icon {
   font-size: 24px;
   margin-right: 6px;
@@ -95,7 +92,7 @@ header ul li .active {
   font-weight: bold;
 }
 
-/* Footer */
+/* ---------------- FOOTER ---------------- */
 footer {
   background-color: #1e1e2f;
   color: #ffffff;
@@ -138,20 +135,18 @@ footer .bottom {
   background-color: #181827;
 }
 
-/* Responsive Footer */
 @media (max-width: 768px) {
   footer .top {
     flex-direction: column;
     align-items: center;
   }
-
   footer .top ul {
     text-align: center;
     margin: 10px 0;
   }
 }
 
-/* Product Listing Page */
+/* ---------------- PRODUCT LISTING PAGE ---------------- */
 .products {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -194,10 +189,6 @@ footer .bottom {
   min-height: 45px;
 }
 
-.product h3 a:hover {
-  color: #007bff;
-}
-
 .price {
   font-size: 1.1rem;
   font-weight: bold;
@@ -207,7 +198,6 @@ footer .bottom {
   align-items: center;
 }
 
-/* Loader */
 .loader {
   text-align: center;
   font-size: 1.3rem;
@@ -216,7 +206,6 @@ footer .bottom {
   margin: 50px 0;
 }
 
-/* Responsive Product Grid */
 @media (max-width: 768px) {
   .products {
     padding: 20px;
@@ -228,100 +217,7 @@ footer .bottom {
   }
 }
 
-/* Form Pages (Login/Register) */
-.form-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 80vh;
-  background-color: #f4f6fb;
-  padding: 20px;
-  font-family: "Poppins", sans-serif;
-}
-
-.form-container h2 {
-  font-size: 2rem;
-  margin-bottom: 25px;
-  color: #222;
-}
-
-.form-wrapper {
-  background-color: #fff;
-  padding: 40px 35px;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  max-width: 450px;
-  width: 100%;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  font-size: 0.95rem;
-  margin-bottom: 8px;
-}
-
-.form-group input {
-  padding: 12px 15px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: 0.3s;
-}
-
-.form-group input:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
-}
-
-.form-group button {
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  background-color: #007bff;
-  color: #fff;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.form-group button:hover {
-  background-color: #0056b3;
-  transform: scale(1.03);
-}
-
-button.inProcess {
-  background-color: #6c757d !important;
-  cursor: not-allowed;
-}
-
-.form-container p {
-  color: red;
-  text-align: center;
-  margin-bottom: 15px;
-}
-
-.form-wrapper p {
-  text-align: center;
-  margin-top: 10px;
-}
-
-.form-wrapper p a {
-  color: #007bff;
-}
-
-@media (max-width: 480px) {
-  .form-wrapper {
-    padding: 30px 20px;
-  }
-}
-
-/* UPDATED SINGLE PRODUCT PAGE */
+/* ---------------- SINGLE PRODUCT PAGE ---------------- */
 .single-product-page {
   width: 100%;
   min-height: 90vh;
@@ -414,7 +310,6 @@ button.inProcess {
   background: #12873c;
 }
 
-/* Responsive Single Product */
 @media (max-width: 900px) {
   .single-product {
     flex-direction: column;
@@ -427,10 +322,11 @@ button.inProcess {
   }
 }
 
-/* Loader and Error for single product */
 .error {
   color: red;
 }
+
+/* ---------------- CART PAGE ---------------- */
 .cart-container {
   width: 100%;
   padding: 40px 20px;
@@ -473,6 +369,20 @@ button.inProcess {
   border-bottom: 1px solid #ececec;
 }
 
+.product-image {
+  width: 110px;
+  height: 110px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #f4f4f4;
+  padding: 6px;
+  transition: 0.3s;
+}
+
+.cart-item:hover .product-image {
+  transform: scale(1.05);
+}
+
 .empty-message {
   padding: 40px 0;
   text-align: center;
@@ -484,13 +394,6 @@ button.inProcess {
   display: flex;
   gap: 12px;
   align-items: center;
-}
-
-.product-image {
-  width: 75px;
-  height: 75px;
-  border-radius: 6px;
-  object-fit: cover;
 }
 
 .product-details h3 {
@@ -545,7 +448,7 @@ button.inProcess {
   color: red;
 }
 
-/* ——— Order Summary ——— */
+/* Order Summary */
 .summary {
   flex: 1;
   background: #fff;
@@ -593,7 +496,7 @@ button.inProcess {
   background: #444;
 }
 
-/* ——— Responsive ——— */
+/* Responsive Cart */
 @media (max-width: 900px) {
   .cart-main {
     flex-direction: column;
@@ -614,5 +517,270 @@ button.inProcess {
   .quantity-control,
   .remove {
     justify-self: center;
+  }
+}
+
+/* ---------------- LOGIN PAGE ---------------- */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: 90vh;
+  background: #f2f4f7;
+  font-family: "Poppins", sans-serif;
+}
+
+.login-card {
+  display: flex;
+  width: 900px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.login-left {
+  width: 45%;
+  background: #1e1e2f;
+  color: white;
+  padding: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.login-left h2 {
+  font-size: 34px;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.login-right {
+  width: 55%;
+  padding: 45px;
+}
+
+.login-right h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.login-right p {
+  margin-bottom: 28px;
+  color: #555;
+}
+
+/* Login Form */
+.form-group {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+input {
+  padding: 12px;
+  border: 2px solid #cfd6e1;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input:focus {
+  border-color: #007bff;
+}
+
+.form-hint {
+  font-size: 12px;
+  margin-top: 4px;
+  color: gray;
+}
+
+/* Login Button */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 17px;
+  background: #007bff;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.login-btn:hover {
+  background: #005fcc;
+}
+
+.login-btn:disabled {
+  cursor: not-allowed;
+  background: #7da8db;
+}
+
+.bottom-text {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+}
+
+/* Error message */
+.error-text {
+  text-align: center;
+  color: #ff3e3e;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* Responsive Login */
+@media (max-width: 900px) {
+  .login-card {
+    flex-direction: column;
+    width: 100%;
+  }
+  .login-left,
+  .login-right {
+    width: 100%;
+  }
+  .login-left {
+    padding: 35px;
+    text-align: center;
+  }
+}
+/* ===== GLOBAL ===== */
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4a22bd, #5c16c5);
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== CARD WRAPPER ===== */
+.register-card {
+  display: flex;
+  width: 900px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== LEFT SECTION ===== */
+.register-left {
+  flex: 1;
+  background: url("https://images.unsplash.com/photo-1557682250-33bd709cbe85") center/cover no-repeat;
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.register-left h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.register-left p {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* ===== RIGHT SECTION (FORM) ===== */
+.register-right {
+  flex: 1;
+  background: white;
+  padding: 45px 40px;
+}
+
+.register-right h2 {
+  margin-bottom: 5px;
+  font-size: 28px;
+  color: #2d0c84;
+}
+
+.register-right p {
+  margin-bottom: 25px;
+  font-size: 15px;
+  color: #666;
+}
+
+/* ===== FORM INPUTS ===== */
+.register-right form input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.register-right form input:focus {
+  border-color: #4a22bd;
+  outline: none;
+}
+
+/* ===== BUTTON ===== */
+.register-right button {
+  width: 100%;
+  background: #4a22bd;
+  padding: 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.register-right button:hover {
+  background: #34177d;
+}
+
+.register-right button:disabled {
+  background: #9278df;
+  cursor: not-allowed;
+}
+
+/* ===== BOTTOM TEXT ===== */
+.bottom-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.bottom-text a {
+  color: #4a22bd;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bottom-text a:hover {
+  text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 850px) {
+  .register-card {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .register-left {
+    height: 200px;
+    justify-content: flex-end;
   }
 }
