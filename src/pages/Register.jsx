@@ -1,6 +1,7 @@
 import { useState } from "react";
-import instance from "../config/axiosConfig";
 import { Link, useNavigate } from "react-router-dom";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../pages/firebase.js"  
 
 function Register() {
   const [data, setData] = useState({
@@ -21,18 +22,17 @@ function Register() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setIsSubmitting(true);
+
     try {
-      setIsSubmitting(true);
-      const response = await instance.post("/auth/register", data);
-      if (
-        response.status === 201 &&
-        response.message === "Data added successfully"
-      ) {
-        navigate("/login");
-      }
+     
+      await createUserWithEmailAndPassword(auth, data.email, data.password);
+
+      alert("Account created successfully!");
+      navigate("/login"); 
     } catch (error) {
-      console.log(error);
-      setIsSubmitting(false);
+      console.log("Registration Error:", error.message);
+      alert(error.message);
     } finally {
       setIsSubmitting(false);
     }
@@ -41,13 +41,12 @@ function Register() {
   return (
     <div className="register-page">
       <div className="register-card">
-        {/* Left Section */}
+
         <div className="register-left">
           <h2>Get Started<br />with Us</h2>
           <p>Complete these easy steps to register your account.</p>
         </div>
 
-        {/* Right Section */}
         <div className="register-right">
           <h2>Sign Up Account</h2>
           <p>Enter your personal data to create your account.</p>
@@ -74,3 +73,4 @@ function Register() {
 }
 
 export default Register;
+

@@ -1,12 +1,6 @@
 import { createContext, useContext, useReducer } from "react";
-
 const cartContext = createContext();
 
-// function localStorageCart() {
-//   return localStorage.getItem("storeCart") !== null
-//     ? JSON.parse(localStorage.getItem("storeCart"))
-//     : [];
-// }
 
 const localStorageCart = () => {
   const stored = localStorage.getItem("storedCart");
@@ -37,7 +31,6 @@ function cartReducer(state, action) {
 
 function CartProvider({ children }) {
   const [state, dispatch] = useReducer(cartReducer, initialState);
-
   const setCart = (data) =>dispatch({ type: "SET_CART", payload: data });
 
   const setCartItems = (data) =>dispatch({ type: "SET_CART_ITEMS", payload: data });
@@ -61,6 +54,13 @@ export function useCart() {
 }
 
 export default CartProvider;
+
+
+
+
+
+
+
 
 
 
